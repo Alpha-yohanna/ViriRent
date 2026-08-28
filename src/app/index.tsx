@@ -1,98 +1,80 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { router } from 'expo-router';
+import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { PrimaryButton } from '@/components/verirent/ui';
+import { V, VFonts } from '@/constants/veri-theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Splash() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
+    <View style={styles.root}>
+      <View style={styles.circleTop} />
+      <View style={styles.circleBottom} />
+      <SafeAreaView style={styles.content} edges={['top', 'bottom']}>
+        <View style={styles.brand}>
+          <View style={styles.mark}>
+            <Text style={styles.markText}>V</Text>
+          </View>
+          <Text style={styles.brandName}>VeriRent</Text>
+          <Text style={styles.tagline}>Rent with confidence.</Text>
+          <View style={styles.dashes}>
+            {[1, 1, 1, 0, 0].map((on, i) => (
+              <View key={i} style={[styles.dash, { backgroundColor: on ? V.y : '#4E7466' }]} />
+            ))}
+          </View>
+          <Text style={styles.caption}>The VeriMark · 5 checks</Text>
+        </View>
+        <View style={styles.footer}>
+          <Text style={styles.footerCaption}>Verify before you pay</Text>
+          <PrimaryButton
+            label="Get started"
+            onPress={() => router.push('/ob1')}
+            style={{ backgroundColor: V.y }}
           />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
+        </View>
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+  root: { flex: 1, backgroundColor: V.g900, overflow: 'hidden' },
+  circleTop: {
+    position: 'absolute',
+    top: -90,
+    right: -90,
+    width: 300,
+    height: 300,
+    borderRadius: 150,
+    backgroundColor: V.g700,
+    opacity: 0.55,
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
+  circleBottom: {
+    position: 'absolute',
+    bottom: 120,
+    left: -70,
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: V.g600,
+    opacity: 0.35,
+  },
+  content: { flex: 1, justifyContent: 'space-between', paddingHorizontal: 32, paddingBottom: 24 },
+  brand: { marginTop: 'auto' },
+  mark: {
+    width: 72,
+    height: 72,
+    borderRadius: 22,
+    backgroundColor: V.y,
     alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
   },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  markText: { fontFamily: VFonts.sans800, fontSize: 34, color: V.g900 },
+  brandName: { marginTop: 26, fontFamily: VFonts.sans800, fontSize: 40, color: '#fff', letterSpacing: -1 },
+  tagline: { marginTop: 12, fontFamily: VFonts.sans500, fontSize: 17, color: '#9DBDB1' },
+  dashes: { marginTop: 30, flexDirection: 'row', gap: 4 },
+  dash: { width: 26, height: 6, borderRadius: 3 },
+  caption: { marginTop: 12, fontFamily: VFonts.mono500, fontSize: 10, letterSpacing: 1.6, textTransform: 'uppercase', color: '#6E9285' },
+  footer: { gap: 16, paddingBottom: 20 },
+  footerCaption: { fontFamily: VFonts.mono500, fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: '#6E9285' },
 });
